@@ -12,28 +12,25 @@ Automatización E2E del módulo de lista de precios de la plataforma **Lebane**,
 | [Page Object Model](https://playwright.dev/docs/pom) | — | Patrón de diseño para separar selectores de tests |
 | [MUI DataGrid](https://mui.com/x/react-data-grid/) | — | Grilla virtualizada que requiere manejo especial de scroll |
 
-## Agentes y Skills Utilizados
+## Herramientas Utilizadas
 
-Este proyecto se desarrolló usando **opencode**, un asistente de IA que opera dentro del entorno de desarrollo. opencode dispone de **agentes especializados** (subagentes) que se invocan según la tarea:
+Este proyecto se desarrolló usando **opencode**, un asistente de IA que opera dentro del entorno de desarrollo. opencode dispone de **agentes especializados** (subagentes) que pueden invocarse para tareas específicas, aunque en este proyecto se trabajó directamente con las herramientas integradas:
 
-### Agentes
+- **Búsqueda de archivos y contenido**: `glob`, `grep`
+- **Lectura y escritura de archivos**: `read`, `write`, `edit`
+- **Ejecución de comandos**: `bash` (npm, Playwright, git)
 
-| Agente | Cuándo se usó |
+### Skills disponibles
+
+| Skill | Descripción |
 |---|---|
-| **`explore`** | Para explorar la estructura del proyecto, buscar archivos por patrón (`*.ts`), encontrar selectores en el DOM, y analizar el código existente antes de hacer cambios. |
-| **`general`** | Para tareas multi-paso complejas: instalar dependencias, reescribir Page Objects, depurar fallos de virtualización de la grilla, y coordinar cambios en varios archivos a la vez. |
-
-### Skill
-
-| Skill | Uso |
-|---|---|
-| **`customize-opencode`** | Se carga automáticamente cuando se edita la configuración del propio agente (`opencode.json`, `.opencode/`). No se utilizó en este proyecto porque no se modificó la configuración de opencode. |
+| **`customize-opencode`** | Se activa automáticamente al editar la configuración del agente (`opencode.json`, `.opencode/`). No se utilizó en este proyecto. |
 
 ### Flujo de trabajo
 
 1. Se le indicó a opencode el objetivo: automatizar los 7 casos de prueba (TC01–TC07) del módulo de lista de precios.
-2. El agente **`explore`** analizó la aplicación (login, sidebar, formularios, grilla MUI DataGrid) y mapeó los selectores.
-3. opencode creó los Page Objects (LoginPage, ProjectCreatePage, UnitsPage) y los utilities (mui-autocomplete, interceptors).
+2. opencode analizó la aplicación explorando archivos y ejecutando pruebas para descubrir selectores y comportamiento.
+3. Se crearon los Page Objects (LoginPage, ProjectCreatePage, UnitsPage) y utilities (mui-autocomplete, interceptors).
 4. A través de iteraciones conversacionales, se refinaron selectores, se manejó la virtualización de la grilla (scrollIntoView para filas fuera del viewport), y se solucionaron problemas de carga de template y modales.
 5. Se agregó seguridad vía `.env` para ocultar credenciales y URL.
 6. Se configuró `.gitignore` y se subió a GitHub.
