@@ -1,84 +1,108 @@
 # Lebane — Price List QA Automation
 
-Automatización E2E del módulo de lista de precios de la plataforma Lebane, construida con **Playwright + TypeScript** siguiendo el patrón **Page Object Model**.
+Automatización E2E del módulo de lista de precios de la plataforma **Lebane**, construida con **Playwright + TypeScript** siguiendo el patrón **Page Object Model (POM)**.
 
-## Requisitos Cubiertos
+## Tecnologías
 
-| # | Requisito | Estado | Archivo |
-|---|-----------|--------|---------|
-| 1 | Login en la plataforma | ✅ | `LoginPage.ts`, TC01 |
-| 2 | Creación de proyecto con datos completos | ✅ | `ProjectCreatePage.ts`, TC02 |
-| 3 | Configuración de áreas con tipologías | ✅ | `UnitsPage.ts`, TC03 |
-| 4 | Carga de template (Base 0 y Unidades) | ✅ | `Base0Page.ts`, TC04 + `e2e-fast.spec.ts` |
-| 5 | Modificación de precio de unidad | ✅ | `UnitsPage.editUnitPrice()`, TC05 |
-| 6 | Eliminación de unidad + snackbar | ✅ | `UnitsPage.deleteRandomUnit()`, TC06 |
-| 7 | Adición de unidad con datos + Enter + snackbar | ✅ | `UnitsPage.addUnit()`, TC07 |
-| 8 | Proyecto único por ejecución | ✅ | `e2e-fast.spec.ts`, `fillProjectForm()` con timestamp |
-| 9 | Validación de snackbars | ✅ | "Unidad eliminada", "Unidad creada", "Archivo subido exitosamente" |
-| 10 | Reporte visual custom con colores Lebane | ✅ | `qa/report-generator.ts` → `qa/report.html` |
-| 11 | Explicaciones de fallo en español | ✅ | `humanExplanation()` en report-generator |
-| 12 | Historial colapsado en acordeón | ✅ | "Historial de ejecuciones (N)" |
-| 13 | Screenshots embebidos en reporte | ✅ | Via `attachments[]` del JSON reporter |
-| 14 | Template de unidades con 23 columnas | ✅ | `template-generator.ts` → 6 filas de muestra |
-| 15 | Flujo integrado completo (E2E rápido) | ✅ | `e2e-fast.spec.ts` |
-| 16 | Fallos de demo para reporte | ✅ | `demo-failure.spec.ts` |
-| 17 | npm scripts: `report`, `test:report` | ✅ | `package.json` |
-| 18 | Baja dependencia de data estática | ✅ | Navegación por sidebar, proyecto dinámico |
+| Tecnología | Versión | Uso |
+|---|---|---|
+| [Playwright](https://playwright.dev/) | 1.61 | Framework de testing E2E multiplataforma |
+| [TypeScript](https://www.typescriptlang.org/) | 5.x | Tipado estático y POO |
+| [dotenv](https://github.com/motdotla/dotenv) | 17.x | Variables de entorno (URL, credenciales) |
+| [Page Object Model](https://playwright.dev/docs/pom) | — | Patrón de diseño para separar selectores de tests |
+| [MUI DataGrid](https://mui.com/x/react-data-grid/) | — | Grilla virtualizada que requiere manejo especial de scroll |
+
+## Agente / Subagente con Skills
+
+Este proyecto fue desarrollado utilizando **opencode**, un agente de IA conversacional que opera como asistente de programación. opencode cuenta con un sistema de **skills** (habilidades especializadas) que se cargan según la tarea:
+
+- **Skill `customize-opencode`**: Se activa cuando se edita la configuración del propio agente (`opencode.json`, `.opencode/`). No aplica a este proyecto.
+- **Exploración de código**: opencode analiza archivos, entiende la estructura del proyecto, busca patrones y sugiere/implementa cambios contextualmente precisos.
+- **Ejecución de comandos**: opencode puede instalar dependencias, ejecutar tests, y manipular el sistema de archivos dentro del entorno del proyecto.
+- **Flujo conversacional**: El agente recibe instrucciones paso a paso y las ejecuta, pudiendo preguntar si algo no está claro.
+
+### Cómo se utilizó
+
+1. Se le indicó a opencode el objetivo: automatizar los 7 casos de prueba (TC01–TC07) del módulo de lista de precios.
+2. opencode exploró la aplicación (login, sidebar, formularios, grilla) y creó los Page Objects.
+3. A través de iteraciones conversacionales, se refinaron selectores, se manejó la virtualización de la grilla y se solucionaron problemas de carga de template y modales.
+4. Se agregó seguridad vía `.env` para ocultar credenciales y URL.
+5. Se configuró `.gitignore` y se subió a GitHub.
+
+## Requisitos Cubiertos (TC01–TC07)
+
+| # | Consigna | Estado |
+|---|---|---|
+| 1 | Login + creación de proyecto con todos los campos obligatorios | ✅ |
+| 2 | Navegación por sidebar (Comercial → Unidades) | ✅ |
+| 3 | Configuración de áreas (precio m², pisos, tipologías, unidades/piso) | ✅ |
+| 4 | Carga de template de unidades desde archivo `.xlsx` | ✅ |
+| 5 | Adición de unidad manual con nombre numérico | ✅ |
+| 6 | Edición de precio de unidad (click en celda → Enter) | ✅ |
+| 7 | Eliminación fila por fila hasta vaciar la grilla | ✅ |
+
+## Requisitos
+
+- Node.js 18+
+- Git
 
 ## Cómo Ejecutar
 
 ```bash
+# 1. Clonar
+git clone https://github.com/Guido31s/Lebane-ET.git
+cd Lebane-ET
+
+# 2. Instalar dependencias
 npm install
 
-# Ejecutar todos los tests
-npm run test:e2e
+# 3. Crear archivo .env (usar .env.example como referencia)
+cp .env.example .env
+# Editar .env con las credenciales reales
 
-# Ejecutar y generar reporte custom
+# 4. Ejecutar test
+npx playwright test
+
+# 5. Ejecutar solo el spec principal
+npx playwright test e2e/specs/full-suite.spec.ts
+
+# 6. Ver navegador (modo headed)
+npx playwright test --headed
+
+# 7. Test + reporte custom
 npm run test:report
 
-# Solo generar reporte desde el último JSON
+# 8. Solo generar reporte (desde última ejecución)
 npm run report
-
-# Modo headed (ver navegador)
-npm run test:headed
-
-# Test específico
-npx playwright test -g "TC05"
-npx playwright test e2e/specs/e2e-fast.spec.ts
 ```
 
-## Estructura
+El reporte custom se genera en `qa/report.html` con colores de la plataforma Lebane, explicaciones de fallo en español e historial de ejecuciones.
+
+## Estructura del Proyecto
 
 ```
 e2e/
-├── fixtures/test-data.ts
+├── fixtures/test-data.ts       # Credenciales desde .env
 ├── pages/
-│   ├── LoginPage.ts
-│   ├── ProjectCreatePage.ts
-│   ├── ProjectDashboardPage.ts
-│   ├── UnitsPage.ts          # Grid, templates, CRUD de unidades
-│   └── Base0Page.ts
+│   ├── LoginPage.ts            # Login (email + password)
+│   ├── ProjectCreatePage.ts    # Creación de proyecto (formulario completo)
+│   └── UnitsPage.ts            # Sidebar, áreas, grilla, template, CRUD
 ├── specs/
-│   ├── price-list.spec.ts    # 7 tests independientes
-│   ├── e2e-fast.spec.ts      # 1 flujo integrado
-│   └── demo-failure.spec.ts  # 2 fallos intencionales
+│   └── full-suite.spec.ts      # Flujo integrado único (TC01 a TC07)
 ├── utils/
-│   ├── interceptors.ts
-│   ├── mui-autocomplete.ts
-│   └── template-generator.ts
+│   ├── interceptors.ts         # Ocultar widget Intercom
+│   └── mui-autocomplete.ts     # Helper para MUI Autocomplete
 qa/
-├── report-generator.ts       # Genera report.html
-├── last-run.json
-├── run-history.json
-├── template_generico.xlsx
-└── report.html
+├── report-generator.ts         # Generador de reporte visual custom
+├── last-run.json               # Última ejecución (JSON)
+├── run-history.json            # Historial de ejecuciones
+└── report.html                 # Reporte generado
 ```
 
-## Resultados (10 tests)
+## Notas Técnicas
 
-```
-  ❌  2 fallos intencionales (demo)
-  ✅  8 exitosos (1 E2E fast + 7 price-list)
-```
-
-Los 2 fallos en `demo-failure.spec.ts` son intencionales para demostrar la captura de errores en el reporte custom.
+- **Virtualización de grilla**: MUI DataGrid solo renderiza las filas visibles. Los métodos `editUnitPrice` y `deleteUnit` usan `scrollIntoView` nativo antes de interactuar.
+- **Intercom**: El widget de Intercom se oculta automáticamente al inicio del test para evitar que intercepte clicks.
+- **Template**: Se utiliza `template_ejemplo_01 (1).xlsx` (999 filas, 23 columnas) ubicado en la raíz del proyecto.
+- **Autocomplete MUI**: Los campos de tipo autocomplete se manejan con `selectAutocompleteByDataCy`, que abre el dropdown y selecciona la opción por texto.
+- **Un solo test secuencial**: Todo el flujo corre en un único `test()` con una sola sesión de navegador (un login).
