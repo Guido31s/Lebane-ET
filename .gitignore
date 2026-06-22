@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# Test results
+test-results/
+qa/reports/
+qa/last-run.json
+qa/run-history.json
+
+# OS files
+.DS_Store
+Thumbs.db

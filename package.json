@@ -1,0 +1,19 @@
+{
+  "name": "lebane-qa-automation",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test:e2e": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "report": "npx tsx qa/report-generator.ts",
+    "test:report": "npx playwright test && npx tsx qa/report-generator.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.0"
+  },
+  "dependencies": {
+    "@playwright/mcp": "^0.0.76",
+    "dotenv": "^17.4.2",
+    "xlsx": "^0.18.5"
+  }
+}
