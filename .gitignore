@@ -7,8 +7,10 @@ node_modules/
 # Test results
 test-results/
 qa/reports/
+qa/report-assets/
 qa/last-run.json
 qa/run-history.json
+qa/report.html
 
 # OS files
 .DS_Store
